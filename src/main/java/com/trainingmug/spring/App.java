@@ -1,0 +1,42 @@
+package com.trainingmug.spring;
+
+import com.trainingmug.spring.controller.ProductController;
+import com.trainingmug.spring.model.Product;
+import com.trainingmug.spring.repository.ProductRepository;
+import com.trainingmug.spring.service.ProductService;
+import com.trainingmug.spring.service.ProductServiceImpl;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Hello world!
+ *
+ */
+public class App 
+{
+    public static void main( String[] args )
+    {
+//        List<Product> products=new ArrayList<>();
+//        ProductRepository productRepository=new ProductRepository(products);
+//        ProductService productService=new ProductServiceImpl(productRepository);
+//        ProductController productController=new ProductController(productService);
+
+        ApplicationContext context=new ClassPathXmlApplicationContext("beans.xml");
+        //Eagerly load the bean
+       ProductRepository productRepository= context.getBean("productRepository",ProductRepository.class);
+        System.out.println(productRepository.getAll().size());
+        com.trainingmug.spring.model.Product product =Product.builder().
+                id(111).
+                name("Product 1").
+                price(100).
+                build();
+//        productRepository.save(product);
+//        System.out.println(productRepository.getAll().size());
+        com.trainingmug.spring.controller.ProductController productController =context.getBean("productController",ProductController.class);
+        System.out.println(productController.save(product));
+
+    }
+}
