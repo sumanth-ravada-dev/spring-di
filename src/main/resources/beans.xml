@@ -4,7 +4,7 @@
        xsi:schemaLocation="http://www.springframework.org/schema/beans
 		https://www.springframework.org/schema/beans/spring-beans.xsd">
 
-    <bean id="productRepository" class="com.trainingmug.spring.repository.ProductRepository">
+    <bean id="productRepository" class="com.trainingmug.spring.repository.ProductRepository" init-method="setUp" destroy-method="tearDown" lazy-init="true">
         <!-- collaborators and configuration for this bean go here -->
         <constructor-arg>
             <list/>
